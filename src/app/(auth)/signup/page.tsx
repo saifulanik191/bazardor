@@ -79,7 +79,7 @@ export default function SignUpPage() {
     try {
       const { error } = await authClient.signIn.social({
         provider,
-        callbackURL: "/",
+        callbackURL: "/?login=success",
       });
 
       if (error) {
@@ -98,7 +98,7 @@ export default function SignUpPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f1f6f2] px-4 py-10 flex flex-col items-center justify-center">
+    <main className="flex-1 bg-[#f1f6f2] px-4 py-10 flex flex-col items-center justify-center">
       {/* Heading */}
       <div className="text-center mb-7">
         <h1 className="text-2xl sm:text-3xl font-bold text-[#202c26] mb-2">

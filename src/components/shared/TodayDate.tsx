@@ -1,10 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
+
+const dateFormatter = new Intl.DateTimeFormat("bn-BD", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Dhaka",
+});
 
 /**
  * Renders today's date in Bangla (Asia/Dhaka).
- * Computed after mount so prerendering never depends on the current time.
+ * The server snapshot is a placeholder, so prerendering never depends on the
+ * current time and hydration stays consistent.
  */
 export default function TodayDate({
   className,
@@ -13,19 +24,11 @@ export default function TodayDate({
   className?: string;
   fallback?: string;
 }) {
-  const [today, setToday] = useState("");
-
-  useEffect(() => {
-    const formatter = new Intl.DateTimeFormat("bn-BD", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "Asia/Dhaka",
-    });
-
-    setToday(formatter.format(new Date()));
-  }, []);
+  const today = useSyncExternalStore(
+    subscribe,
+    () => dateFormatter.format(new Date()),
+    () => fallback,
+  );
 
   return (
     <span className={className} suppressHydrationWarning>

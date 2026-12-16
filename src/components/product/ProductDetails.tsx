@@ -137,19 +137,24 @@ export default function ProductDetails({ slug }: { slug: string }) {
 
   if (!product) {
     return (
-      <div className="mx-auto w-full max-w-6xl px-4 py-16 text-center">
-        <h1 className="text-xl font-bold text-[#202c26] sm:text-2xl">
-          পণ্যটি খুঁজে পাওয়া যায়নি
-        </h1>
-        <p className="mt-2 text-sm text-[#647068]">
-          আপনি যে পণ্যটি খুঁজছেন সেটি নেই অথবা সরিয়ে ফেলা হয়েছে।
-        </p>
-        <Link
-          href="/"
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#078b47] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06783e]"
-        >
-          হোম পেজে ফিরে যান
-        </Link>
+      <div className="mx-auto w-full max-w-6xl px-4 py-16">
+        <div className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-[#e3ebe5] bg-white px-6 py-10 text-center shadow-sm">
+          <p className="text-6xl font-extrabold leading-none text-[#078b47]">
+            ৪০৪
+          </p>
+          <h1 className="mt-4 text-xl font-bold text-[#202c26] sm:text-2xl">
+            পণ্যটি খুঁজে পাওয়া যায়নি
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#647068]">
+            আপনি যে পণ্যটি খুঁজছেন সেটি নেই অথবা সরিয়ে ফেলা হয়েছে।
+          </p>
+          <Link
+            href="/"
+            className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#078b47] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06783e]"
+          >
+            হোম পেজে ফিরে যান
+          </Link>
+        </div>
       </div>
     );
   }

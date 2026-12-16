@@ -1,122 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { UserRound, LogOut, LoaderCircle } from "lucide-react";
+import { UserRound, LogOut, LoaderCircle, Pencil } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { authClient } from "@/lib/auth-client";
-
-interface ProfileFormProps {
-  initialName: string;
-}
-
-function ProfileForm({ initialName }: ProfileFormProps) {
-  const [name, setName] = useState(initialName);
-  const [loading, setLoading] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
-
-  const handleUpdateName = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const trimmedName = name.trim();
-
-    if (!trimmedName) {
-      const message = "আপনার নাম লিখুন।";
-      setErrorMessage(message);
-      setSuccessMessage("");
-      toast.error(message);
-      return;
-    }
-
-    if (trimmedName === initialName) {
-      const message = "নতুন কোনো নাম লিখুন।";
-      setErrorMessage(message);
-      setSuccessMessage("");
-      toast.error(message);
-      return;
-    }
-
-    setLoading(true);
-    setSuccessMessage("");
-    setErrorMessage("");
-
-    try {
-      const { error } = await authClient.updateUser({
-        name: trimmedName,
-      });
-
-      if (error) {
-        const message = error.message || "নাম আপডেট করা যায়নি।";
-        setErrorMessage(message);
-        toast.error(message);
-        return;
-      }
-
-      const message = "আপনার নাম সফলভাবে আপডেট হয়েছে!";
-      setSuccessMessage(message);
-      toast.success(message);
-    } catch (error) {
-      console.error("Profile Update Error:", error);
-      const message = "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।";
-      setErrorMessage(message);
-      toast.error(message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className="rounded-2xl border border-[#e0e8e1] bg-white p-5 shadow-sm sm:p-6">
-      <h2 className="mb-4 text-xl font-bold text-[#202c26]">
-        নাম হালনাগাদ করুন
-      </h2>
-
-      <form onSubmit={handleUpdateName}>
-        <label
-          htmlFor="profile-name"
-          className="mb-2 block text-base font-medium text-[#26332b]"
-        >
-          নাম
-        </label>
-
-        <input
-          id="profile-name"
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="আপনার নাম লিখুন"
-          maxLength={100}
-          required
-          className="w-full rounded-lg border border-[#cfd8d0] bg-[#fcfdfc] px-3 py-2.5 text-sm text-[#26332b] outline-none transition placeholder:text-gray-400 focus:border-[#078b47] focus:ring-2 focus:ring-[#078b47]/10"
-        />
-
-        {successMessage && (
-          <p className="mt-3 text-sm font-medium text-green-600">
-            {successMessage}
-          </p>
-        )}
-
-        {errorMessage && (
-          <p className="mt-3 text-sm font-medium text-red-500">
-            {errorMessage}
-          </p>
-        )}
-
-        <button
-          type="submit"
-          disabled={loading || !name.trim()}
-          className="mt-4 flex items-center gap-2 rounded-lg bg-[#078b47] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#06783e] disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {loading && <LoaderCircle size={17} className="animate-spin" />}
-          {loading ? "আপডেট হচ্ছে..." : "নাম হালনাগাদ করুন"}
-        </button>
-      </form>
-    </div>
-  );
-}
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -152,7 +42,7 @@ export default function ProfilePage() {
   // Loading State
   if (isPending) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#f0f5f1]">
+      <main className="flex min-h-[70vh] flex-1 items-center justify-center bg-[#f0f5f1]">
         <div className="flex items-center gap-2 text-sm text-gray-500">
           <LoaderCircle size={20} className="animate-spin" />
           প্রোফাইল লোড হচ্ছে...
@@ -164,7 +54,7 @@ export default function ProfilePage() {
   // Not Logged In
   if (!session?.user) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#f0f5f1] px-4">
+      <main className="flex min-h-[70vh] flex-1 items-center justify-center bg-[#f0f5f1] px-4">
         <div className="w-full max-w-md rounded-2xl border border-[#e0e8e1] bg-white p-8 text-center shadow-sm">
           <UserRound className="mx-auto mb-3 text-[#078b47]" size={40} />
 
@@ -188,7 +78,7 @@ export default function ProfilePage() {
   const userName = session.user.name || "ব্যবহারকারী";
 
   return (
-    <main className="min-h-screen bg-[#f0f5f1] py-8 sm:py-10">
+    <main className="flex-1 bg-[#f0f5f1] py-8 sm:py-10">
       <div className="mx-auto w-full max-w-6xl px-4">
         {/* Page Heading */}
         <div className="mb-6">
@@ -197,12 +87,12 @@ export default function ProfilePage() {
           </h1>
 
           <p className="mt-1 text-sm text-[#78847c] sm:text-base">
-            আপনার অ্যাকাউন্টের তথ্য এখানে দেখুন।
+            আপনার অ্যাকাউন্টের তথ্য এখানে দেখুন ও হালনাগাদ করুন।
           </p>
         </div>
 
         {/* User Information Card */}
-        <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-[#e0e8e1] bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-7">
+        <div className="mb-6 flex flex-col gap-5 rounded-2xl border border-[#e0e8e1] bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-7">
           {/* User Details */}
           <div className="flex min-w-0 items-center gap-4">
             {/* Avatar */}
@@ -222,28 +112,57 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* Logout Button */}
-          <button
-            type="button"
-            onClick={handleLogout}
-            disabled={loggingOut}
-            className="flex shrink-0 items-center justify-center gap-2 rounded-lg border border-[#dc5555] px-4 py-2.5 text-sm font-semibold text-[#dc5555] transition hover:bg-red-50 disabled:opacity-60"
-          >
-            {loggingOut ? (
-              <LoaderCircle size={17} className="animate-spin" />
-            ) : (
-              <LogOut size={17} />
-            )}
+          {/* Actions */}
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
+            {/* Update Information */}
+            <Link
+              href="/profile/update"
+              className="flex items-center justify-center gap-2 rounded-lg bg-[#078b47] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06783e]"
+            >
+              <Pencil size={17} />
+              তথ্য হালনাগাদ করুন
+            </Link>
 
-            {loggingOut ? "অপেক্ষা করুন..." : "সাইন আউট"}
-          </button>
+            {/* Logout Button */}
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="flex items-center justify-center gap-2 rounded-lg border border-[#dc5555] px-4 py-2.5 text-sm font-semibold text-[#dc5555] transition hover:bg-red-50 disabled:opacity-60"
+            >
+              {loggingOut ? (
+                <LoaderCircle size={17} className="animate-spin" />
+              ) : (
+                <LogOut size={17} />
+              )}
+
+              {loggingOut ? "অপেক্ষা করুন..." : "সাইন আউট"}
+            </button>
+          </div>
         </div>
 
-        {/* Update Profile Form */}
-        <ProfileForm
-          key={session.user.id}
-          initialName={session.user.name || ""}
-        />
+        {/* Account Info */}
+        <div className="rounded-2xl border border-[#e0e8e1] bg-white p-5 shadow-sm sm:p-6">
+          <h2 className="text-lg font-bold text-[#202c26]">
+            অ্যাকাউন্টের তথ্য
+          </h2>
+
+          <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-[#edf1ed] bg-[#fafcfa] px-4 py-3">
+              <dt className="text-xs font-medium text-[#78847c]">নাম</dt>
+              <dd className="mt-1 truncate text-sm font-semibold text-[#26332b]">
+                {userName}
+              </dd>
+            </div>
+
+            <div className="rounded-xl border border-[#edf1ed] bg-[#fafcfa] px-4 py-3">
+              <dt className="text-xs font-medium text-[#78847c]">ইমেইল</dt>
+              <dd className="mt-1 truncate text-sm font-semibold text-[#26332b]">
+                {session.user.email}
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </main>
   );

@@ -197,9 +197,9 @@ export default function HomeProducts() {
             <div id="risers-heading">
               <SectionHeading
                 title="আজ দাম বেড়েছে"
-                dotClassName="bg-[#d74747]"
+                dotClassName="bg-[#078b47]"
                 arrow="▲"
-                arrowClassName="text-[#d74747]"
+                arrowClassName="text-[#078b47]"
               />
             </div>
           </div>
@@ -219,9 +219,9 @@ export default function HomeProducts() {
             <div id="fallers-heading">
               <SectionHeading
                 title="আজ দাম কমেছে"
-                dotClassName="bg-[#078b47]"
+                dotClassName="bg-[#d74747]"
                 arrow="▼"
-                arrowClassName="text-[#078b47]"
+                arrowClassName="text-[#d74747]"
               />
             </div>
           </div>

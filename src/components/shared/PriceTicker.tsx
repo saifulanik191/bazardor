@@ -53,9 +53,9 @@ function TickerList({
           change.dir === "up" ? "▲" : change.dir === "down" ? "▼" : "—";
         const changeClass =
           change.dir === "up"
-            ? "text-[#d74747]"
+            ? "text-[#078b47]"
             : change.dir === "down"
-              ? "text-[#078b47]"
+              ? "text-[#d74747]"
               : "text-[#78847c]";
 
         return (

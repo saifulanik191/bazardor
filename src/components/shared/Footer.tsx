@@ -4,6 +4,7 @@ export default function Footer() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-[#647068]">
+            <span className="font-semibold text-[#26332b]">বাজার দর</span> —
             প্রয়োজনীয় পণ্যের দাম এক নজরে।
           </p>
         </div>

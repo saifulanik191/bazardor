@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -37,6 +37,7 @@ export default function NavBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const profileMenuRef = useRef<HTMLDivElement | null>(null);
 
   // Better Auth Session
   const { data: session, isPending } = authClient.useSession();
@@ -86,6 +87,20 @@ export default function NavBar() {
 
     return () => controller.abort();
   }, []);
+
+  // Close profile dropdown on outside click
+  useEffect(() => {
+    if (!profileMenuOpen) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!profileMenuRef.current?.contains(event.target as Node)) {
+        setProfileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => document.removeEventListener("mousedown", handlePointerDown);
+  }, [profileMenuOpen]);
 
   // Logout
   const handleLogout = async () => {
@@ -153,8 +168,13 @@ export default function NavBar() {
 
           {/* Desktop Authentication */}
           <div className="hidden items-center gap-3 md:flex">
-            {!isPending && session?.user ? (
-              <div className="relative">
+            {isPending ? (
+              <div aria-hidden="true" className="flex items-center gap-2">
+                <div className="h-9 w-9 animate-pulse rounded-full bg-[#eef3ef]" />
+                <div className="h-4 w-20 animate-pulse rounded bg-[#eef3ef]" />
+              </div>
+            ) : session?.user ? (
+              <div ref={profileMenuRef} className="relative">
                 {/* Profile Dropdown Trigger */}
                 <button
                   type="button"
@@ -219,7 +239,7 @@ export default function NavBar() {
                   </div>
                 )}
               </div>
-            ) : !isPending ? (
+            ) : (
               <>
                 {/* Sign In */}
                 <Link
@@ -237,7 +257,7 @@ export default function NavBar() {
                   সাইন আপ
                 </Link>
               </>
-            ) : null}
+            )}
           </div>
 
           {/* Mobile Toggle */}

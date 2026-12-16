@@ -137,20 +137,24 @@ export default function CategoryProducts({ slug }: { slug: string }) {
 
   if (!category && products.length === 0) {
     return (
-      <div className="mx-auto w-full max-w-6xl px-4 py-16 text-center">
-        <h1 className="text-xl font-bold text-[#202c26] sm:text-2xl">
-          ক্যাটাগরিটি খুঁজে পাওয়া যায়নি
-        </h1>
-        <p className="mt-2 text-sm text-[#647068]">
-          আপনি যে ক্যাটাগরিটি খুঁজছেন সেটি নেই। নিচের বাটনে ক্লিক করে হোম পেজে
-          ফিরে যান।
-        </p>
-        <Link
-          href="/"
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#078b47] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06783e]"
-        >
-          হোম পেজে ফিরে যান
-        </Link>
+      <div className="mx-auto w-full max-w-6xl px-4 py-16">
+        <div className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-[#e3ebe5] bg-white px-6 py-10 text-center shadow-sm">
+          <p className="text-6xl font-extrabold leading-none text-[#078b47]">
+            ৪০৪
+          </p>
+          <h1 className="mt-4 text-xl font-bold text-[#202c26] sm:text-2xl">
+            ক্যাটাগরিটি খুঁজে পাওয়া যায়নি
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#647068]">
+            আপনি যে ক্যাটাগরিটি খুঁজছেন সেটি নেই অথবা সরিয়ে ফেলা হয়েছে।
+          </p>
+          <Link
+            href="/"
+            className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#078b47] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06783e]"
+          >
+            হোম পেজে ফিরে যান
+          </Link>
+        </div>
       </div>
     );
   }
@@ -228,10 +232,22 @@ export default function CategoryProducts({ slug }: { slug: string }) {
 
       {/* Products */}
       {sortedProducts.length === 0 ? (
-        <div className="rounded-2xl border border-[#e3ebe5] bg-white px-6 py-12 text-center">
-          <p className="text-base text-[#647068]">
+        <div className="flex flex-col items-center rounded-2xl border border-[#e3ebe5] bg-white px-6 py-12 text-center">
+          <p className="text-6xl font-extrabold leading-none text-[#078b47]">
+            ৪০৪
+          </p>
+          <h2 className="mt-4 text-xl font-bold text-[#202c26]">
+            এই ক্যাটাগরিতে কোনো পণ্য নেই
+          </h2>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-[#647068]">
             এই ক্যাটাগরিতে এই মুহূর্তে কোনো পণ্যের তথ্য পাওয়া যাচ্ছে না।
           </p>
+          <Link
+            href="/"
+            className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#078b47] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06783e]"
+          >
+            হোম পেজে ফিরে যান
+          </Link>
         </div>
       ) : (
         <div className={GRID_CLASS}>

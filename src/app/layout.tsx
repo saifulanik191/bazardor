@@ -5,6 +5,7 @@ import Navbar from "@/components/shared/NavBar";
 import PriceTicker from "@/components/shared/PriceTicker";
 import Footer from "@/components/shared/Footer";
 import Toaster from "@/components/shared/Toaster";
+import AuthToast from "@/components/shared/AuthToast";
 
 const NotoSerifBengali = Noto_Serif_Bengali({
   subsets: ["latin", "bengali"],
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex flex-1 flex-col">{children}</div>
         <Footer />
         <Toaster />
+        <AuthToast />
       </body>
     </html>
   );
