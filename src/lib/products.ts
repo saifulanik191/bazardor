@@ -47,9 +47,23 @@ const UNIT_LABELS: Record<string, string> = {
   pcs: "প্রতি পিস",
 };
 
+const SHORT_UNIT_LABELS: Record<string, string> = {
+  kg: "কেজি",
+  litre: "লিটার",
+  liter: "লিটার",
+  dozen: "ডজন",
+  piece: "পিস",
+  pcs: "পিস",
+};
+
 export function getUnitLabel(unit: string | undefined): string {
   if (!unit) return "";
   return UNIT_LABELS[unit.toLowerCase()] ?? `প্রতি ${unit}`;
+}
+
+export function getShortUnitLabel(unit: string | undefined): string {
+  if (!unit) return "";
+  return SHORT_UNIT_LABELS[unit.toLowerCase()] ?? unit;
 }
 
 export function formatBnNumber(
