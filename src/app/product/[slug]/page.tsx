@@ -23,7 +23,11 @@ async function ProductContent({
   });
 
   if (!session?.user) {
-    redirect("/signin");
+    redirect(
+      `/signin?reason=protected&callbackURL=${encodeURIComponent(
+        `/product/${slug}`,
+      )}`,
+    );
   }
 
   return <ProductDetails key={slug} slug={slug} />;

@@ -13,6 +13,8 @@ import {
   ShoppingCart,
 } from "lucide-react";
 
+import toast from "react-hot-toast";
+
 import { authClient } from "@/lib/auth-client";
 import TodayDate from "@/components/shared/TodayDate";
 
@@ -95,14 +97,17 @@ export default function NavBar() {
 
       if (error) {
         console.error("Logout Error:", error);
+        toast.error(error.message || "সাইন আউট করা যায়নি।");
         return;
       }
 
+      toast.success("সাইন আউট সফল হয়েছে।");
       setMobileMenuOpen(false);
       router.push("/");
       router.refresh();
     } catch (error) {
       console.error("Logout Error:", error);
+      toast.error("সাইন আউট করা যায়নি। আবার চেষ্টা করুন।");
     } finally {
       setLoggingOut(false);
     }

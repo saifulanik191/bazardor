@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 
 export default function SignUpPage() {
@@ -27,12 +28,16 @@ export default function SignUpPage() {
     const confirmPassword = String(formData.get("confirmPassword") ?? "");
 
     if (password.length < 8) {
-      setErrorMessage("পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।");
+      const message = "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।";
+      setErrorMessage(message);
+      toast.error(message);
       return;
     }
 
     if (password !== confirmPassword) {
-      setErrorMessage("পাসওয়ার্ড দুটি মিলছে না!");
+      const message = "পাসওয়ার্ড দুটি মিলছে না!";
+      setErrorMessage(message);
+      toast.error(message);
       return;
     }
 
@@ -46,16 +51,21 @@ export default function SignUpPage() {
       });
 
       if (error) {
-        setErrorMessage(error.message || "অ্যাকাউন্ট তৈরি করা যায়নি!");
+        const message = error.message || "অ্যাকাউন্ট তৈরি করা যায়নি!";
+        setErrorMessage(message);
+        toast.error(message);
         return;
       }
 
       if (data?.user) {
+        toast.success("অ্যাকাউন্ট তৈরি হয়েছে! এখন সাইন ইন করুন।");
         router.push("/signin");
       }
     } catch (error) {
       console.error("Signup error:", error);
-      setErrorMessage("কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+      const message = "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+      setErrorMessage(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -73,12 +83,16 @@ export default function SignUpPage() {
       });
 
       if (error) {
-        setErrorMessage(error.message || "Social signup failed!");
+        const message = error.message || "Social signup failed!";
+        setErrorMessage(message);
+        toast.error(message);
         setSocialLoading(null);
       }
     } catch (error) {
       console.error("Social signup error:", error);
-      setErrorMessage("কিছু একটা সমস্যা হয়েছে!");
+      const message = "কিছু একটা সমস্যা হয়েছে!";
+      setErrorMessage(message);
+      toast.error(message);
       setSocialLoading(null);
     }
   };

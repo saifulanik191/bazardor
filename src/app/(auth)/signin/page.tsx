@@ -1,9 +1,29 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
+
+function getSafeCallbackUrl(): string {
+  if (typeof window === "undefined") return "/";
+
+  const params = new URLSearchParams(window.location.search);
+  const callback = params.get("callbackURL") ?? params.get("redirect");
+
+  if (
+    !callback ||
+    !callback.startsWith("/") ||
+    callback.startsWith("//") ||
+    callback.startsWith("/signin") ||
+    callback.startsWith("/signup")
+  ) {
+    return "/";
+  }
+
+  return callback;
+}
 
 export default function SigninPage() {
   const router = useRouter();
@@ -13,6 +33,19 @@ export default function SigninPage() {
     "google" | "github" | null
   >(null);
   const [errorMessage, setErrorMessage] = useState("");
+
+  const redirectToastShown = useRef(false);
+
+  useEffect(() => {
+    if (redirectToastShown.current) return;
+    redirectToastShown.current = true;
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("reason") === "protected") {
+      toast.error("এই পেজটি দেখতে প্রথমে সাইন ইন করুন।", { id: "auth-required" });
+    }
+  }, []);
 
   // Email Login
   const handleEmailLogin = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -33,17 +66,22 @@ export default function SigninPage() {
       });
 
       if (error) {
-        setErrorMessage(error.message || "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!");
+        const message = error.message || "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!";
+        setErrorMessage(message);
+        toast.error(message);
         return;
       }
 
       if (data) {
-        router.push("/");
+        toast.success("সাইন ইন সফল হয়েছে!");
+        router.push(getSafeCallbackUrl());
         router.refresh();
       }
     } catch (error) {
       console.error("Login error:", error);
-      setErrorMessage("কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+      const message = "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+      setErrorMessage(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -57,16 +95,20 @@ export default function SigninPage() {
     try {
       const { error } = await authClient.signIn.social({
         provider,
-        callbackURL: "/",
+        callbackURL: getSafeCallbackUrl(),
       });
 
       if (error) {
-        setErrorMessage(error.message || "Social login failed!");
+        const message = error.message || "Social login failed!";
+        setErrorMessage(message);
+        toast.error(message);
         setSocialLoading(null);
       }
     } catch (error) {
       console.error("Social login error:", error);
-      setErrorMessage("কিছু একটা সমস্যা হয়েছে!");
+      const message = "কিছু একটা সমস্যা হয়েছে!";
+      setErrorMessage(message);
+      toast.error(message);
       setSocialLoading(null);
     }
   };

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { UserRound, LogOut, LoaderCircle } from "lucide-react";
+import toast from "react-hot-toast";
 
 import { authClient } from "@/lib/auth-client";
 
@@ -23,14 +24,18 @@ function ProfileForm({ initialName }: ProfileFormProps) {
     const trimmedName = name.trim();
 
     if (!trimmedName) {
-      setErrorMessage("আপনার নাম লিখুন।");
+      const message = "আপনার নাম লিখুন।";
+      setErrorMessage(message);
       setSuccessMessage("");
+      toast.error(message);
       return;
     }
 
     if (trimmedName === initialName) {
-      setErrorMessage("নতুন কোনো নাম লিখুন।");
+      const message = "নতুন কোনো নাম লিখুন।";
+      setErrorMessage(message);
       setSuccessMessage("");
+      toast.error(message);
       return;
     }
 
@@ -44,14 +49,20 @@ function ProfileForm({ initialName }: ProfileFormProps) {
       });
 
       if (error) {
-        setErrorMessage(error.message || "নাম আপডেট করা যায়নি।");
+        const message = error.message || "নাম আপডেট করা যায়নি।";
+        setErrorMessage(message);
+        toast.error(message);
         return;
       }
 
-      setSuccessMessage("আপনার নাম সফলভাবে আপডেট হয়েছে!");
+      const message = "আপনার নাম সফলভাবে আপডেট হয়েছে!";
+      setSuccessMessage(message);
+      toast.success(message);
     } catch (error) {
       console.error("Profile Update Error:", error);
-      setErrorMessage("কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+      const message = "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+      setErrorMessage(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -123,13 +134,16 @@ export default function ProfilePage() {
 
       if (error) {
         console.error("Logout Error:", error);
+        toast.error(error.message || "সাইন আউট করা যায়নি।");
         return;
       }
 
+      toast.success("সাইন আউট সফল হয়েছে।");
       router.push("/signin");
       router.refresh();
     } catch (error) {
       console.error("Logout Error:", error);
+      toast.error("সাইন আউট করা যায়নি। আবার চেষ্টা করুন।");
     } finally {
       setLoggingOut(false);
     }

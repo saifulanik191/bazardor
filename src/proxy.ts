@@ -5,7 +5,14 @@ export function proxy(request: NextRequest) {
   const sessionCookie = getSessionCookie(request);
 
   if (!sessionCookie) {
-    return NextResponse.redirect(new URL("/signin", request.url));
+    const signInUrl = new URL("/signin", request.url);
+    signInUrl.searchParams.set(
+      "callbackURL",
+      `${request.nextUrl.pathname}${request.nextUrl.search}`,
+    );
+    signInUrl.searchParams.set("reason", "protected");
+
+    return NextResponse.redirect(signInUrl);
   }
 
   return NextResponse.next();
