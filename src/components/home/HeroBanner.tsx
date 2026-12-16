@@ -1,24 +1,16 @@
 import Image from "next/image";
-import Link from "next/link";
+import TodayDate from "@/components/shared/TodayDate";
 
 export default function HeroBanner() {
-  const today = new Intl.DateTimeFormat("bn-BD", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Dhaka",
-  }).format(new Date());
-
   return (
-    <section className="bg-[#f0f6f2] px-4  sm:px-6 lg:px-8">
-      <div className="mx-auto py-10 max-w-7xl">
+    <section className="bg-[#f0f6f2] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl py-10">
         <div className="grid min-h-[390px] grid-cols-1 items-center gap-6 overflow-hidden rounded-[24px] border border-[#e2e9e4] bg-[#fcfdfb] px-5 py-8 sm:px-8 sm:py-10 md:grid-cols-2 md:px-10 lg:px-14">
           {/* Left Content */}
           <div className="order-1 flex flex-col items-start">
-            {/* Dynamic Date */}
+            {/* Eyebrow: today's Bangla date */}
             <div className="mb-4 rounded-full bg-[#e4f3e9] px-3 py-1.5 text-sm font-semibold text-[#078b47]">
-              {today}
+              <TodayDate fallback="আজকের বাজার দর" />
             </div>
 
             {/* Heading */}
@@ -32,13 +24,13 @@ export default function HeroBanner() {
               বিস্তারিত, গড়, সর্বনিম্ন-সর্বাধিক এবং দামের পরিবর্তন এক জায়গায়।
             </p>
 
-            {/* Button */}
-            <Link
-              href="#products"
-              className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#078b47] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#066f3a] hover:shadow-md"
+            {/* Primary CTA — same-page anchor to #সব-পণ্য */}
+            <a
+              href="#সব-পণ্য"
+              className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#078b47] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#066f3a] hover:shadow-md sm:text-base"
             >
               সব পণ্য দেখুন
-            </Link>
+            </a>
           </div>
 
           {/* Right Image */}
@@ -49,6 +41,7 @@ export default function HeroBanner() {
                 width={600}
                 src="/images/bazar-hero.png"
                 alt="বাজারের পণ্যের ঝুড়ি"
+                className="h-full w-full object-contain"
               />
             </div>
           </div>

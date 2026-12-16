@@ -97,7 +97,7 @@ export default async function PriceTicker() {
           return (
             <div
               key={product.id ?? index}
-              className="flex h-ful shrink-0 items-center gap-2 border-r border-[#e8eee9] px-5 "
+              className="flex h-full shrink-0 items-center gap-2 border-r border-[#e8eee9] px-5"
             >
               <span className="text-[15px]">
                 {product.emoji || product.icon || "🛒"}
@@ -114,9 +114,9 @@ export default async function PriceTicker() {
               <span
                 className={`whitespace-nowrap text-[13px] font-semibold ${
                   isUp
-                    ? "text-[#d74747]"
+                    ? "text-[#078b47]"
                     : isDown
-                      ? "text-[#159653]"
+                      ? "text-[#d74747]"
                       : "text-gray-400"
                 }`}
               >

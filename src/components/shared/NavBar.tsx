@@ -10,9 +10,11 @@ import {
   LogOut,
   ShoppingBasket,
   LoaderCircle,
+  ChevronDown,
 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
+import TodayDate from "@/components/shared/TodayDate";
 
 // Category Type
 interface Category {
@@ -31,6 +33,7 @@ export default function NavBar() {
   const [categoriesError, setCategoriesError] = useState(false);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   // Better Auth Session
@@ -85,6 +88,7 @@ export default function NavBar() {
   // Logout
   const handleLogout = async () => {
     setLoggingOut(true);
+    setProfileMenuOpen(false);
 
     try {
       const { error } = await authClient.signOut();
@@ -107,6 +111,7 @@ export default function NavBar() {
   // Close menu on navigation
   const handleNavigation = () => {
     setMobileMenuOpen(false);
+    setProfileMenuOpen(false);
   };
 
   // Active Category
@@ -115,68 +120,100 @@ export default function NavBar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b-0 ">
+    <header className="sticky top-0 z-50 w-full border-b-0 bg-white">
       {/* Main Navbar */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          {/* Logo */}
+          {/* Logo + Today's Bangla Date */}
+          <Link
+            href="/"
+            onClick={handleNavigation}
+            className="flex shrink-0 items-center gap-2"
+          >
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#078b47] text-white">
+              <ShoppingBasket size={24} />
+            </div>
 
-          {/* Dynamic Date */}
-          {(() => {
-            const today = new Intl.DateTimeFormat("bn-BD", {
-              weekday: "long",
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-              timeZone: "Asia/Dhaka",
-            }).format(new Date());
+            <div className="flex flex-col">
+              <span className="text-xl font-bold leading-tight tracking-tight text-[#202c26] sm:text-2xl">
+                বাজার দর
+              </span>
 
-            return (
-              <Link
-                href="/"
-                onClick={handleNavigation}
-                className="flex shrink-0 items-center gap-2"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#078b47] text-white">
-                  <ShoppingBasket size={24} />
-                </div>
-
-                <div className="flex flex-col">
-                  <span className="text-2xl font-bold leading-tight tracking-tight text-[#202c26]">
-                    Bazardor
-                  </span>
-
-                  <span className="mt-0.5 text-[11px] font-medium text-[#78847c] sm:text-xs">
-                    {today}
-                  </span>
-                </div>
-              </Link>
-            );
-          })()}
+              <TodayDate className="mt-0.5 text-[11px] font-medium text-[#78847c] sm:text-xs" />
+            </div>
+          </Link>
 
           {/* Desktop Authentication */}
           <div className="hidden items-center gap-3 md:flex">
             {!isPending && session?.user ? (
-              <>
-                <Link
-                  href="/profile"
-                  className="flex items-center gap-2 rounded-lg border border-[#e2e8e3] px-4 py-2 text-sm font-medium text-[#26332b] transition hover:bg-[#f1f6f2]"
-                >
-                  <UserRound size={17} />
-                  প্রোফাইল
-                </Link>
-
+              <div className="relative">
+                {/* Profile Dropdown Trigger */}
                 <button
-                  onClick={handleLogout}
-                  disabled={loggingOut}
-                  className="flex items-center gap-2 rounded-lg bg-[#078b47] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#06783e] disabled:opacity-60"
+                  type="button"
+                  onClick={() => setProfileMenuOpen((prev) => !prev)}
+                  aria-expanded={profileMenuOpen}
+                  aria-label="Profile menu"
+                  className="flex items-center gap-2 rounded-lg px-2 py-2 transition hover:bg-gray-50"
                 >
-                  <LogOut size={16} />
-                  {loggingOut ? "অপেক্ষা করুন..." : "সাইন আউট"}
+                  {/* User Avatar */}
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#078b47] text-sm font-semibold text-white">
+                    {session.user.name?.charAt(0).toLowerCase() || "u"}
+                  </span>
+
+                  {/* User Name */}
+                  <span className="max-w-[120px] truncate text-sm font-medium text-[#26332b]">
+                    {session.user.name || "ব্যবহারকারী"}
+                  </span>
+
+                  {/* Dropdown Icon */}
+                  <ChevronDown
+                    size={15}
+                    className={`text-gray-500 transition-transform ${
+                      profileMenuOpen ? "rotate-180" : ""
+                    }`}
+                  />
                 </button>
-              </>
+
+                {/* Profile Dropdown */}
+                {profileMenuOpen && (
+                  <div className="absolute right-0 top-full z-[100] mt-2 w-64 overflow-hidden rounded-2xl border border-[#e5ebe6] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.10)]">
+                    {/* User Information */}
+                    <div className="border-b border-[#edf1ed] px-5 py-4">
+                      <p className="truncate text-sm font-semibold text-[#26332b]">
+                        {session.user.name || "ব্যবহারকারী"}
+                      </p>
+
+                      <p className="mt-1 truncate text-xs text-gray-400">
+                        {session.user.email}
+                      </p>
+                    </div>
+
+                    {/* My Profile */}
+                    <Link
+                      href="/profile"
+                      onClick={() => setProfileMenuOpen(false)}
+                      className="flex items-center gap-3 px-5 py-3 text-sm font-medium text-[#26332b] transition hover:bg-[#f1f6f2]"
+                    >
+                      <UserRound size={17} className="text-[#078b47]" />
+                      আমার প্রোফাইল
+                    </Link>
+
+                    {/* Sign Out */}
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      disabled={loggingOut}
+                      className="flex w-full items-center gap-3 border-t border-[#edf1ed] px-5 py-3 text-sm font-medium text-[#dc4b4b] transition hover:bg-red-50 disabled:opacity-60"
+                    >
+                      <LogOut size={17} />
+                      {loggingOut ? "অপেক্ষা করুন..." : "সাইন আউট"}
+                    </button>
+                  </div>
+                )}
+              </div>
             ) : !isPending ? (
               <>
+                {/* Sign In */}
                 <Link
                   href="/signin"
                   className="rounded-lg px-4 py-2 text-sm font-medium text-[#26332b] transition hover:bg-[#f1f6f2]"
@@ -184,6 +221,7 @@ export default function NavBar() {
                   সাইন ইন
                 </Link>
 
+                {/* Sign Up */}
                 <Link
                   href="/signup"
                   className="rounded-lg bg-[#078b47] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06783e]"
@@ -209,7 +247,7 @@ export default function NavBar() {
 
       {/* Desktop Category Navigation */}
       <div className="hidden border-t border-[#edf1ed] md:block">
-        <nav className=" flex max-w-7xl container mx-auto pl-5.5  gap-1 overflow-x-auto  py-2.5 lg:gap-3">
+        <nav className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-2.5 sm:px-6 lg:gap-2.5 lg:px-8">
           {categoriesLoading ? (
             <div className="flex items-center gap-2 py-2 text-sm text-gray-500">
               <LoaderCircle size={16} className="animate-spin" />
@@ -224,10 +262,11 @@ export default function NavBar() {
               <Link
                 key={category.id}
                 href={`/category/${category.slug}`}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${
+                onClick={handleNavigation}
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3.5 py-2 text-sm font-medium transition ${
                   isCategoryActive(category.slug)
-                    ? "bg-[#e8f5ec] text-[#078b47]"
-                    : "text-[#46534a] hover:bg-[#f1f6f2] hover:text-[#078b47]"
+                    ? "border-[#078b47] bg-[#078b47] text-white shadow-sm"
+                    : "border-[#e3ebe5] bg-white text-[#26332b] hover:border-[#b9d8c4] hover:bg-[#f1f6f2] hover:text-[#078b47]"
                 }`}
               >
                 <span>{category.icon}</span>
@@ -244,31 +283,51 @@ export default function NavBar() {
           <div className="px-4 py-4">
             {/* Mobile Authentication */}
             {!isPending && (
-              <div className="mb-5 flex gap-2">
+              <div className="mb-5">
                 {session?.user ? (
-                  <>
-                    <Link
-                      href="/profile"
-                      onClick={handleNavigation}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#e2e8e3] py-2.5 text-sm font-medium text-[#26332b]"
-                    >
-                      <UserRound size={16} />
-                      প্রোফাইল
-                    </Link>
+                  <div className="space-y-3">
+                    {/* Mobile User Info */}
+                    <div className="flex items-center gap-3 rounded-xl bg-[#f1f6f2] p-3">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#078b47] text-sm font-semibold text-white">
+                        {session.user.name?.charAt(0).toLowerCase() || "u"}
+                      </span>
 
-                    <button
-                      onClick={handleLogout}
-                      disabled={loggingOut}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#078b47] py-2.5 text-sm font-medium text-white"
-                    >
-                      <LogOut size={16} />
-                      {loggingOut ? "অপেক্ষা করুন..." : "সাইন আউট"}
-                    </button>
-                  </>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-[#26332b]">
+                          {session.user.name || "ব্যবহারকারী"}
+                        </p>
+
+                        <p className="truncate text-xs text-gray-500">
+                          {session.user.email}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <Link
+                        href="/profile"
+                        onClick={handleNavigation}
+                        className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#e2e8e3] py-2.5 text-sm font-medium text-[#26332b]"
+                      >
+                        <UserRound size={16} />
+                        প্রোফাইল
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        disabled={loggingOut}
+                        className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#078b47] py-2.5 text-sm font-medium text-white disabled:opacity-60"
+                      >
+                        <LogOut size={16} />
+                        {loggingOut ? "অপেক্ষা করুন..." : "সাইন আউট"}
+                      </button>
+                    </div>
+                  </div>
                 ) : (
-                  <>
+                  <div className="flex gap-2">
                     <Link
-                      href="/login"
+                      href="/signin"
                       onClick={handleNavigation}
                       className="flex-1 rounded-lg border border-[#078b47] py-2.5 text-center text-sm font-medium text-[#078b47]"
                     >
@@ -282,7 +341,7 @@ export default function NavBar() {
                     >
                       সাইন আপ
                     </Link>
-                  </>
+                  </div>
                 )}
               </div>
             )}
@@ -315,7 +374,6 @@ export default function NavBar() {
                     }`}
                   >
                     <span className="text-lg">{category.icon}</span>
-
                     <span>{category.nameBn}</span>
                   </Link>
                 ))}

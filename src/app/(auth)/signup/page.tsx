@@ -51,7 +51,7 @@ export default function SignUpPage() {
       }
 
       if (data?.user) {
-        router.push("/login");
+        router.push("/signin");
       }
     } catch (error) {
       console.error("Signup error:", error);
