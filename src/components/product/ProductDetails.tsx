@@ -32,7 +32,7 @@ export function ProductDetailsSkeleton() {
       role="status"
       aria-live="polite"
       aria-busy="true"
-      className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8"
+      className="mx-auto w-full max-w-6xl px-4 py-6"
     >
       <span className="sr-only">পণ্যের বিস্তারিত তথ্য লোড হচ্ছে...</span>
 
@@ -116,7 +116,7 @@ export default function ProductDetails({ slug }: { slug: string }) {
 
   if (error) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-16">
         <div
           role="alert"
           className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-[#f3d6d6] bg-[#fdf5f5] px-6 py-8 text-center"
@@ -137,7 +137,7 @@ export default function ProductDetails({ slug }: { slug: string }) {
 
   if (!product) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-16 text-center">
         <h1 className="text-xl font-bold text-[#202c26] sm:text-2xl">
           পণ্যটি খুঁজে পাওয়া যায়নি
         </h1>
@@ -186,7 +186,7 @@ export default function ProductDetails({ slug }: { slug: string }) {
         : "অপরিবর্তিত আছে";
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6">
       {/* Breadcrumb */}
       <nav
         aria-label="ব্রেডক্রাম্ব"

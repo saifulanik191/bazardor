@@ -3,8 +3,8 @@ import TodayDate from "@/components/shared/TodayDate";
 
 export default function HeroBanner() {
   return (
-    <section className="bg-[#f0f6f2] px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl py-10">
+    <section className="bg-[#f0f6f2]">
+      <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:py-8">
         <div className="grid min-h-[390px] grid-cols-1 items-center gap-6 overflow-hidden rounded-[24px] border border-[#e2e9e4] bg-[#fcfdfb] px-5 py-8 sm:px-8 sm:py-10 md:grid-cols-2 md:px-10 lg:px-14">
           {/* Left Content */}
           <div className="order-1 flex flex-col items-start">

@@ -174,8 +174,8 @@ export default function ProfilePage() {
   const userName = session.user.name || "ব্যবহারকারী";
 
   return (
-    <main className="min-h-screen bg-[#f0f5f1] px-4 py-8 sm:px-6 sm:py-10">
-      <div className="mx-auto max-w-5xl">
+    <main className="min-h-screen bg-[#f0f5f1] py-8 sm:py-10">
+      <div className="mx-auto w-full max-w-6xl px-4">
         {/* Page Heading */}
         <div className="mb-6">
           <h1 className="text-3xl font-bold tracking-tight text-[#202c26] sm:text-4xl">

@@ -1,38 +1,14 @@
-import Marquee from "react-fast-marquee";
-
-type Product = {
-  id?: string | number;
-  nameBn?: string;
-  name?: string;
-  title?: string;
-  price?: number | string;
-  currentPrice?: number | string;
-  averagePrice?: number | string;
-  unit?: string;
-  unitBn?: string;
-  icon?: string;
-  emoji?: string;
-  changePercent?: number | string;
-  priceChangePercent?: number | string;
-  priceChange?: number | string;
-  change?: number | string;
-};
+import {
+  formatBnNumber,
+  formatBnPercent,
+  getChangeInfo,
+  getShortUnitLabel,
+  type Product,
+} from "@/lib/products";
 
 const API_URL = "https://openapi.programming-hero.com/api/bazardor/products";
 
-function formatPrice(value: number | string | undefined) {
-  if (value === undefined || value === null || value === "") {
-    return "—";
-  }
-
-  const number = Number(value);
-
-  return Number.isFinite(number)
-    ? new Intl.NumberFormat("bn-BD").format(number)
-    : String(value);
-}
-
-async function getProducts(): Promise<Product[]> {
+async function getTickerProducts(): Promise<Product[]> {
   try {
     const response = await fetch(API_URL, {
       next: { revalidate: 60 },
@@ -40,94 +16,90 @@ async function getProducts(): Promise<Product[]> {
 
     if (!response.ok) return [];
 
-    const result = await response.json();
+    const payload: unknown = await response.json();
 
-    const products = Array.isArray(result)
-      ? result
-      : (result.data?.products ?? result.data ?? result.products ?? []);
+    if (Array.isArray(payload)) return payload as Product[];
 
-    return Array.isArray(products) ? products : [];
+    if (payload && typeof payload === "object") {
+      const obj = payload as Record<string, unknown>;
+
+      if (Array.isArray(obj.data)) return obj.data as Product[];
+      if (Array.isArray(obj.products)) return obj.products as Product[];
+    }
+
+    return [];
   } catch (error) {
     console.error("Products fetch error:", error);
     return [];
   }
 }
 
+function TickerList({
+  products,
+  duplicate = false,
+}: {
+  products: Product[];
+  duplicate?: boolean;
+}) {
+  return (
+    <ul
+      className="flex shrink-0 items-center"
+      aria-hidden={duplicate ? "true" : undefined}
+    >
+      {products.map((product, index) => {
+        const change = getChangeInfo(product);
+        const unit = getShortUnitLabel(product.unit);
+        const arrow =
+          change.dir === "up" ? "▲" : change.dir === "down" ? "▼" : "—";
+        const changeClass =
+          change.dir === "up"
+            ? "text-[#d74747]"
+            : change.dir === "down"
+              ? "text-[#078b47]"
+              : "text-[#78847c]";
+
+        return (
+          <li
+            key={`${duplicate ? "dup" : "main"}-${product.id ?? index}`}
+            className="flex items-center gap-1.5 border-r border-[#edf1ed] px-4 py-2 text-sm whitespace-nowrap"
+          >
+            <span aria-hidden="true">
+              {product.image || product.categoryIcon || "🛒"}
+            </span>
+
+            <span className="font-medium text-[#26332b]">
+              {product.nameBn}
+            </span>
+
+            <span className="text-[#647068]">
+              {formatBnNumber(product.today)} টাকা/{unit}
+            </span>
+
+            <span className={`font-semibold ${changeClass}`}>
+              {arrow} {formatBnPercent(change.pct)}%
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default async function PriceTicker() {
-  const products = await getProducts();
+  const products = await getTickerProducts();
 
   if (!products.length) return null;
 
   return (
-    <section className="h-10 w-full overflow-hidden border-y  border-x-0 border-[#e8eee9] ">
-      <Marquee
-        direction="left"
-        speed={150}
-        pauseOnHover
-        gradient={false}
-        autoFill
-        className="h-full"
-      >
-        {products.map((product, index) => {
-          const name =
-            product.nameBn || product.name || product.title || "পণ্য";
-
-          const price =
-            product.currentPrice ?? product.price ?? product.averagePrice;
-
-          const unit = product.unitBn || product.unit || "কেজি";
-
-          const change =
-            product.changePercent ??
-            product.priceChangePercent ??
-            product.priceChange ??
-            product.change;
-
-          const changeValue =
-            change === undefined || change === null || change === ""
-              ? null
-              : Number(change);
-
-          const validChange =
-            changeValue !== null && Number.isFinite(changeValue);
-
-          const isUp = validChange && changeValue > 0;
-          const isDown = validChange && changeValue < 0;
-
-          return (
-            <div
-              key={product.id ?? index}
-              className="flex h-full shrink-0 items-center gap-2 border-r border-[#e8eee9] px-5"
-            >
-              <span className="text-[15px]">
-                {product.emoji || product.icon || "🛒"}
-              </span>
-
-              <span className="whitespace-nowrap text-[15px] font-medium text-[#303a34]">
-                {name}
-              </span>
-
-              <span className="whitespace-nowrap text-[14px] font-medium text-[#424b45]">
-                {formatPrice(price)} টাকা/{unit}
-              </span>
-
-              <span
-                className={`whitespace-nowrap text-[13px] font-semibold ${
-                  isUp
-                    ? "text-[#078b47]"
-                    : isDown
-                      ? "text-[#d74747]"
-                      : "text-gray-400"
-                }`}
-              >
-                {!validChange
-                  ? "—"
-                  : `${isUp ? "▲" : isDown ? "▼" : "—"} ${formatPrice(Math.abs(changeValue))}%`}
-              </span>
-            </div>
-          );
-        })}
-      </Marquee>
+    <section
+      className="ticker overflow-hidden border-b border-[#e8eee9] bg-white"
+      role="marquee"
+      aria-label="আজকের দাম পরিবর্তনের তালিকা"
+    >
+      <div className="ticker-track">
+        <TickerList products={products} />
+        <TickerList products={products} duplicate />
+      </div>
     </section>
   );
 }

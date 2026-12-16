@@ -16,8 +16,7 @@ const SORT_OPTIONS: { value: SortValue; label: string }[] = [
   { value: "desc", label: "দাম: বেশি থেকে কম" },
 ];
 
-const GRID_CLASS =
-  "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+const GRID_CLASS = "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3";
 
 function SectionHeading({
   title,
@@ -80,7 +79,7 @@ function ProductsSkeleton() {
       role="status"
       aria-live="polite"
       aria-busy="true"
-      className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 sm:py-12 lg:px-8"
+      className="mx-auto w-full max-w-6xl space-y-10 px-4 py-6"
     >
       <span className="sr-only">পণ্যের তথ্য লোড হচ্ছে...</span>
       <SkeletonSection count={6} />
@@ -136,7 +135,7 @@ export default function HomeProducts() {
 
   if (error) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-16">
         <div
           role="alert"
           className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-[#f3d6d6] bg-[#fdf5f5] px-6 py-8 text-center"
@@ -157,7 +156,7 @@ export default function HomeProducts() {
 
   if (products.length === 0) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-16 text-center">
         <p className="text-base text-[#647068]">
           এই মুহূর্তে কোনো পণ্যের তথ্য পাওয়া যাচ্ছে না।
         </p>
@@ -190,7 +189,7 @@ export default function HomeProducts() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-6">
       {/* Section A — Top 6 risers */}
       {risers.length > 0 && (
         <section aria-labelledby="risers-heading">
@@ -198,9 +197,9 @@ export default function HomeProducts() {
             <div id="risers-heading">
               <SectionHeading
                 title="আজ দাম বেড়েছে"
-                dotClassName="bg-[#078b47]"
+                dotClassName="bg-[#d74747]"
                 arrow="▲"
-                arrowClassName="text-[#078b47]"
+                arrowClassName="text-[#d74747]"
               />
             </div>
           </div>
@@ -220,9 +219,9 @@ export default function HomeProducts() {
             <div id="fallers-heading">
               <SectionHeading
                 title="আজ দাম কমেছে"
-                dotClassName="bg-[#d74747]"
+                dotClassName="bg-[#078b47]"
                 arrow="▼"
-                arrowClassName="text-[#d74747]"
+                arrowClassName="text-[#078b47]"
               />
             </div>
           </div>

@@ -10,9 +10,9 @@ import {
 } from "@/lib/products";
 
 const BADGE_STYLES: Record<ChangeDir, string> = {
-  // requirement: green up, red down, gray flat
-  up: "bg-[#e7f6ec] text-[#078b47]",
-  down: "bg-[#fdecec] text-[#d74747]",
+  // red up, green down, gray flat (matches the reference market ticker)
+  up: "bg-[#fdecec] text-[#d74747]",
+  down: "bg-[#e7f6ec] text-[#078b47]",
   flat: "bg-[#f1f4f2] text-[#78847c]",
 };
 

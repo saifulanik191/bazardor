@@ -8,9 +8,9 @@ import {
   X,
   UserRound,
   LogOut,
-  ShoppingBasket,
   LoaderCircle,
   ChevronDown,
+  ShoppingCart,
 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
@@ -122,7 +122,7 @@ export default function NavBar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b-0 bg-white">
       {/* Main Navbar */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo + Today's Bangla Date */}
           <Link
@@ -130,8 +130,11 @@ export default function NavBar() {
             onClick={handleNavigation}
             className="flex shrink-0 items-center gap-2"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#078b47] text-white">
-              <ShoppingBasket size={24} />
+            <div
+              aria-hidden="true"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0a9b50] text-white"
+            >
+              <ShoppingCart size={22} strokeWidth={2.25} />
             </div>
 
             <div className="flex flex-col">
@@ -247,7 +250,10 @@ export default function NavBar() {
 
       {/* Desktop Category Navigation */}
       <div className="hidden border-t border-[#edf1ed] md:block">
-        <nav className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-2.5 sm:px-6 lg:gap-2.5 lg:px-8">
+        <nav
+          aria-label="পণ্য ক্যাটাগরি"
+          className="mx-auto flex w-full max-w-6xl gap-1 overflow-x-auto px-4 py-2"
+        >
           {categoriesLoading ? (
             <div className="flex items-center gap-2 py-2 text-sm text-gray-500">
               <LoaderCircle size={16} className="animate-spin" />
@@ -263,13 +269,16 @@ export default function NavBar() {
                 key={category.id}
                 href={`/category/${category.slug}`}
                 onClick={handleNavigation}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3.5 py-2 text-sm font-medium transition ${
+                aria-current={
+                  isCategoryActive(category.slug) ? "page" : undefined
+                }
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${
                   isCategoryActive(category.slug)
-                    ? "border-[#078b47] bg-[#078b47] text-white shadow-sm"
-                    : "border-[#e3ebe5] bg-white text-[#26332b] hover:border-[#b9d8c4] hover:bg-[#f1f6f2] hover:text-[#078b47]"
+                    ? "bg-[#078b47] text-white shadow-sm"
+                    : "text-[#46534a] hover:bg-[#f1f6f2] hover:text-[#078b47]"
                 }`}
               >
-                <span>{category.icon}</span>
+                <span aria-hidden="true">{category.icon}</span>
                 <span>{category.nameBn}</span>
               </Link>
             ))

@@ -31,7 +31,7 @@ export function CategorySkeleton() {
       role="status"
       aria-live="polite"
       aria-busy="true"
-      className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8"
+      className="mx-auto w-full max-w-6xl px-4 py-6"
     >
       <span className="sr-only">ক্যাটাগরির পণ্য লোড হচ্ছে...</span>
 
@@ -116,7 +116,7 @@ export default function CategoryProducts({ slug }: { slug: string }) {
 
   if (error) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-16">
         <div
           role="alert"
           className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-[#f3d6d6] bg-[#fdf5f5] px-6 py-8 text-center"
@@ -137,7 +137,7 @@ export default function CategoryProducts({ slug }: { slug: string }) {
 
   if (!category && products.length === 0) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-16 text-center">
         <h1 className="text-xl font-bold text-[#202c26] sm:text-2xl">
           ক্যাটাগরিটি খুঁজে পাওয়া যায়নি
         </h1>
@@ -169,7 +169,7 @@ export default function CategoryProducts({ slug }: { slug: string }) {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6">
       {/* Category header */}
       <section className="flex items-center gap-4 rounded-2xl border border-[#e3ebe5] bg-white p-5 shadow-[0_1px_2px_rgba(16,40,24,0.04)] sm:p-6">
         <span
